@@ -1,4 +1,5 @@
 "use client";
+export const dynamic = "force-dynamic";
 
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
@@ -37,18 +38,8 @@ export default function Dashboard() {
 
   const [lowStockItems, setLowStockItems] = useState<any[]>([]);
   const [alerts, setAlerts] = useState<string[]>([]);
-  const [todayLabel, setTodayLabel] = useState("");
 
   useEffect(() => {
-    // Set today label on client side only to avoid hydration mismatch
-    setTodayLabel(
-      new Date().toLocaleDateString(undefined, {
-        weekday: "long",
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-      })
-    );
     fetchStats();
   }, []);
 
@@ -180,6 +171,13 @@ if (allLeads) {
     }
   }
 
+  const todayLabel = new Date().toLocaleDateString(undefined, {
+    weekday: "long",
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+
   return (
     <div className="min-h-screen bg-blue-50 p-8">
       <div className="flex items-center justify-between mb-8">
@@ -188,7 +186,7 @@ if (allLeads) {
         </h1>
         <div className="text-right text-black">
           <div className="text-sm font-medium">Today</div>
-          <div className="text-sm">{todayLabel || "Loading..."}</div>
+          <div className="text-sm">{todayLabel}</div>
         </div>
       </div>
 
@@ -200,7 +198,7 @@ if (allLeads) {
       </div>
 
       {/* CHARTS (RESTORED) */}
-      <div className="grid grid-cols-2 gap-6 mb-8">
+      <div className="grid grid-cols-2 gap-6 mb-8 ">
         <div className="bg-white p-6 rounded-2xl shadow">
           <h2 className="font-semibold mb-4 text-black">
             Leads Trend
